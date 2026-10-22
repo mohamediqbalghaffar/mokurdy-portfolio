@@ -1,926 +1,1966 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
   <title>Mohammed Iqbal Ghaffar — 7-Year Journey Portfolio</title>
+
   
+
   <!-- SEO & OpenGraph -->
+
   <meta name="description" content="Cinematic spatial portfolio of Mohammed Iqbal Ghaffar — AI Deployment Lead, Systems Architect & Operations Lead.">
+
   <meta property="og:title" content="Mohammed Iqbal Ghaffar — 7-Year Journey Portfolio">
+
   <meta property="og:description" content="Cinematic spatial portfolio inspired by Zajno's 7-Year Journey. Real-time 3D WebGL, Retro CRT showreel, and hyperspace timeline.">
+
   <meta property="og:url" content="https://mokurdy.vercel.app">
+
   <meta property="og:type" content="website">
+
   
+
   <!-- Google Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 
+
+
   <link rel="stylesheet" href="assets/css/style.css?v=4.7">
+
   
+
   <!-- Three.js & GSAP CDNs -->
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
 </head>
+
 <body>
 
+
+
   <!-- Custom Fluid Magnetic Cursor -->
+
   <div class="cursor-dot"></div>
+
   <div class="cursor-follower"></div>
 
+
+
   <!-- Fixed 3-Point Floating Navigation Bar -->
+
   <nav class="site-nav" aria-label="Main Navigation">
+
     <div class="nav-left">
+
       <a href="#contact" class="box start-btn contact-btn nav-liquid-btn" style="--w: auto; --h: 36px; --tr: 15%;" title="Initiate Contact">
+
         <span class="text">Let's Talk</span>
+
         <div class="btn-icon">
+
           <svg class="svg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path></svg>
+
         </div>
+
         <div class="circle-overlay"></div>
+
       </a>
+
     </div>
+
+
 
     <div class="nav-center">
+
       <a href="#hero" class="brand-logo">
+
         <span class="brand-dot"></span>
+
         <span>Mohammed I. Ghaffar</span>
+
       </a>
+
     </div>
+
+
 
     <div class="nav-right">
+
       <button class="sound-toggle-btn" aria-label="Toggle Sound Effects" aria-pressed="false">
+
         <span class="sound-icon">🔊</span>
+
         <span class="sound-label">Sound Off</span>
+
       </button>
+
+
 
       <button class="menu-toggle-btn" aria-label="Open Navigation Menu" aria-haspopup="dialog" aria-expanded="false">
+
         <span>Menu</span>
+
         <div class="menu-bars">
+
           <div class="menu-bar"></div>
+
           <div class="menu-bar"></div>
+
         </div>
+
       </button>
+
     </div>
+
   </nav>
 
+
+
   <!-- Fixed Left-Side Section Changer (7-Scene Rail Navigator) -->
+
   <aside class="side-section-changer" id="side-section-nav" aria-label="Section Navigator">
+
     <button class="section-changer-btn prev" id="section-nav-up" aria-label="Previous Section (Up)" title="Previous Section">
+
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+
     </button>
+
+
 
     <div class="section-track" role="tablist" aria-orientation="vertical" aria-label="7 Section Indicators">
+
       <div class="section-track-line">
+
         <div class="section-track-fill"></div>
+
       </div>
+
       <button class="section-node-btn active" role="tab" aria-selected="true" data-index="0" data-target="hero" aria-label="Scene 1: Workspace Showreel">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">01 Showreel</span>
+
       </button>
+
       <button class="section-node-btn" role="tab" aria-selected="false" data-index="1" data-target="journey" aria-label="Scene 2: 7-Year Warp Timeline">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">02 Timeline</span>
+
       </button>
+
       <button class="section-node-btn" role="tab" aria-selected="false" data-index="2" data-target="deployments" aria-label="Scene 3: 4 Systems Shipped">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">03 4 Systems</span>
+
       </button>
+
       <button class="section-node-btn" role="tab" aria-selected="false" data-index="3" data-target="projects" aria-label="Scene 4: Special Projects 3D">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">04 Projects 3D</span>
+
       </button>
+
       <button class="section-node-btn" role="tab" aria-selected="false" data-index="4" data-target="philosophy" aria-label="Scene 5: Architectural Philosophy">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">05 Philosophy</span>
+
       </button>
+
       <button class="section-node-btn" role="tab" aria-selected="false" data-index="5" data-target="certifications" aria-label="Scene 6: Verified Credentials">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">06 Credentials</span>
+
       </button>
+
       <button class="section-node-btn" role="tab" aria-selected="false" data-index="6" data-target="contact" aria-label="Scene 7: Direct Reach">
+
         <span class="node-ring"></span>
+
         <span class="node-dot"></span>
+
         <span class="node-tooltip">07 Contact</span>
+
       </button>
+
     </div>
+
+
 
     <button class="section-changer-btn next" id="section-nav-down" aria-label="Next Section (Down)" title="Next Section">
+
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+
     </button>
+
   </aside>
 
+
+
   <!-- Fullscreen Brutalist Navigation Drawer -->
+
   <div class="fullscreen-nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site Navigation Menu" aria-hidden="true">
+
     <div class="drawer-header">
+
       <div class="brand-logo">
+
         <span class="brand-dot"></span>
+
         <span>Mohammed I. Ghaffar / index</span>
+
       </div>
+
       <button class="drawer-close-btn" aria-label="Close Menu">Close ✕</button>
+
     </div>
+
+
 
     <ul class="drawer-links-list">
+
       <li class="drawer-link-item"><a href="#hero"><span class="num">01</span> Workspace Showreel</a></li>
+
       <li class="drawer-link-item"><a href="#journey"><span class="num">02</span> 7-Year Warp Timeline</a></li>
+
       <li class="drawer-link-item"><a href="#deployments"><span class="num">03</span> 4 Systems Shipped</a></li>
+
       <li class="drawer-link-item"><a href="#projects"><span class="num">04</span> Special Projects 3D</a></li>
+
       <li class="drawer-link-item"><a href="#philosophy"><span class="num">05</span> Architectural Philosophy</a></li>
+
       <li class="drawer-link-item"><a href="#certifications"><span class="num">06</span> Verified Credentials</a></li>
+
       <li class="drawer-link-item"><a href="#contact"><span class="num">07</span> Direct Reach</a></li>
+
     </ul>
 
+
+
     <div class="drawer-footer">
+
       <div>Sulaimaniyah (KRI) · Riyadh (KSA) · Global</div>
+
       <div class="drawer-socials">
+
         <a href="https://www.linkedin.com/in/mokurdy" target="_blank" rel="noopener">LinkedIn</a>
+
         <a href="https://github.com/mohamediqbalghaffar" target="_blank" rel="noopener">GitHub</a>
+
         <a href="assets/Mohammed_Iqbal_CV.pdf" download="Mohammed_Iqbal_CV.pdf">Master CV (PDF)</a>
+
       </div>
+
     </div>
+
   </div>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 1: THE RETRO CRT TV SHOWREEL WORKSPACE (HERO)
+
        ========================================================================== -->
+
   <section class="hero-scene" id="hero" data-guide-state="1">
+
     
+
     <!-- Fine White Wireframe Background Desk Line Art -->
+
     <svg class="desk-wireframe-svg" viewBox="0 0 1200 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+
       <!-- Desk Horizon Line -->
+
       <line x1="0" y1="520" x2="1200" y2="520" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+
       <line x1="0" y1="524" x2="1200" y2="524" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
 
+
+
       <!-- Studio Audio Monitor (Left) -->
+
       <rect x="70" y="240" width="160" height="260" rx="10" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+
       <circle cx="150" cy="310" r="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+
       <circle cx="150" cy="310" r="14" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+
       <circle cx="150" cy="420" r="50" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+
       <circle cx="150" cy="420" r="22" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+
       <line x1="150" y1="500" x2="150" y2="520" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
 
+
+
       <!-- Pencil Cup with Rulers & Pens -->
+
       <path d="M120 520 L130 630 L190 630 L200 520 Z" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+
       <line x1="140" y1="520" x2="135" y2="440" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+
       <line x1="160" y1="520" x2="160" y2="420" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+
       <line x1="180" y1="520" x2="190" y2="450" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
 
+
+
       <!-- Origami Bird (Paper Crane) -->
+
       <path d="M220 520 L245 470 L280 500 L240 520 Z M245 470 L260 430 L275 480 Z" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
 
+
+
       <!-- Mini Clean Wind Turbine -->
+
       <line x1="80" y1="520" x2="80" y2="390" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+
       <line x1="80" y1="390" x2="55" y2="355" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+
       <line x1="80" y1="390" x2="105" y2="355" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+
       <line x1="80" y1="390" x2="80" y2="425" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
 
+
+
       <!-- Drumsticks / Precision Pencils across desk -->
+
       <line x1="280" y1="550" x2="520" y2="590" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+
       <line x1="280" y1="570" x2="510" y2="610" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
 
+
+
       <!-- Vinyl Record (Right) -->
+
       <ellipse cx="940" cy="560" rx="90" ry="35" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+
       <ellipse cx="940" cy="560" rx="60" ry="24" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
       <ellipse cx="940" cy="560" rx="24" ry="10" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
 
+
+
       <!-- Plant Leaves & Books -->
+
       <rect x="990" y="470" width="120" height="45" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+
       <rect x="980" y="445" width="130" height="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+
       <path d="M1020 440 C1040 380, 1100 370, 1120 420 C1090 460, 1050 460, 1020 440 Z" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+
     </svg>
 
-    <!-- Floating Audio Card with Heart & 4:20 Duration -->
-    <div class="floating-player-card" role="button" tabindex="0" aria-label="Play spatial synth melody preview" title="Click to play synthesized audio">
-      <div class="player-label">NOW PLAYING</div>
-      <svg class="player-heart-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      <div class="player-time-tag">4:20</div>
-      <div class="player-label">SPATIAL SYNTH</div>
+
+
+    <!-- SVG Gooey Filter Definition (Liquid Metaballs for Floating Capsule Dock) -->
+
+    <svg class="goo-dock-svg-defs" xmlns="http://www.w3.org/2000/svg" version="1.1" aria-hidden="true">
+
+      <defs>
+
+        <filter id="goo-dock-filter" x="-20%" y="-50%" width="140%" height="200%">
+
+          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="goo" />
+
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+
+        </filter>
+
+      </defs>
+
+    </svg>
+
+
+
+    <!-- Floating Liquid Gooey Capsule Dock (Reverse-Engineered RabenRifaie Component) -->
+
+    <div class="liquid-dock-root" id="audioGooeyDock" role="region" aria-label="Interactive Audio and Navigation Dock">
+
+      
+
+      <!-- Looping Idle Radar Pulse Aura -->
+
+      <div class="dock-idle-pulse" aria-hidden="true"></div>
+
+
+
+      <!-- Gooey Filter Layer containing capsules & center morphing disc -->
+
+      <div class="liquid-dock-filter-layer">
+
+        
+
+        <!-- Capsule 1: Far Left (SYNTH / PLAY 4:20) -->
+
+        <button class="dock-pill-item pill-1" id="pillSynth" type="button" aria-label="Play 4:20 Spatial Synth Melody" title="Play Spatial Synth">
+
+          <span class="dock-rolling-label" data-text="SYNTH">SYNTH</span>
+
+        </button>
+
+
+
+        <!-- Capsule 2: Inner Left (SOUND / MUTE) -->
+
+        <button class="dock-pill-item pill-2" id="pillSound" type="button" aria-label="Toggle Global Sound" title="Toggle Sound">
+
+          <span class="dock-rolling-label" data-text="SOUND">SOUND</span>
+
+        </button>
+
+
+
+        <!-- Center Morphing Button (Circle Equalizer <-> X Close) -->
+
+        <button class="dock-center-btn" id="dockToggleBtn" type="button" aria-expanded="false" aria-label="Expand Audio and Navigation Dock" title="Explore Controls">
+
+          <!-- Idle Equalizer Visualizer bars -->
+
+          <div class="dock-idle-icon" aria-hidden="true">
+
+            <span class="eq-bar"></span>
+
+            <span class="eq-bar"></span>
+
+            <span class="eq-bar"></span>
+
+          </div>
+
+          <!-- Close (X) rotating line segments -->
+
+          <div class="dock-close-icon" aria-hidden="true">
+
+            <span class="dock-close-line line-1"></span>
+
+            <span class="dock-close-line line-2"></span>
+
+          </div>
+
+        </button>
+
+
+
+        <!-- Capsule 3: Inner Right (PROJECTS) -->
+
+        <a class="dock-pill-item pill-3" href="#projects" id="pillProjects" aria-label="View Projects Showreel" title="Projects">
+
+          <span class="dock-rolling-label" data-text="PROJECTS">PROJECTS</span>
+
+        </a>
+
+
+
+        <!-- Capsule 4: Far Right (CONTACT) -->
+
+        <a class="dock-pill-item pill-4" href="#contact" id="pillContact" aria-label="Get in Touch" title="Contact">
+
+          <span class="dock-rolling-label" data-text="CONTACT">CONTACT</span>
+
+        </a>
+
+
+
+      </div>
+
+
+
+      <!-- Subtitle Label Below Idle Button -->
+
+      <div class="dock-subtitle-label" id="dockSubtitleLabel">
+
+        <span class="dock-live-dot" aria-hidden="true"></span>
+
+        <span class="dock-subtitle-text">SPATIAL SYNTH · 4:20</span>
+
+      </div>
+
+
+
     </div>
 
+
+
     <!-- Centerpiece Retro CRT Television Console -->
+
     <div class="crt-console-wrapper" role="region" aria-label="Retro CRT Television Showreel Console">
+
       
+
       <!-- Dedicated Guides Overlay (Positioned Absolute: zero flex layout interference) -->
+
       <div class="crt-guides-overlay">
+
         <!-- Animated Guide Arrow 1: Tell user to turn on TV -->
+
         <div class="crt-guide-arrow crt-guide-arrow-1 active" id="crt-guide-1" title="Click to Power On CRT TV">
+
           <div class="guide-badge">
+
             <span class="guide-pulse-dot"></span>
+
             <span class="guide-badge-text">TURN ON TV</span>
+
           </div>
+
           <svg class="guide-arrow-svg svg-arrow-power" width="34" height="36" viewBox="0 0 34 36" fill="none">
+
             <path class="arrow-stroke" d="M 17 32 L 17 8" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round"/>
+
             <polygon class="arrow-head" points="10,12 17,2 24,12" fill="#00ff66"/>
+
           </svg>
+
         </div>
+
+
 
         <!-- Animated Guide Arrow 2: Tell user to change channels via UHF knob -->
+
         <div class="crt-guide-arrow crt-guide-arrow-2" id="crt-guide-2" title="Click to Change Channels">
+
           <div class="guide-badge">
+
             <span class="guide-pulse-dot"></span>
+
             <span class="guide-badge-text">CHANGE CHANNELS ↺</span>
+
           </div>
+
           <svg class="guide-arrow-svg svg-arrow-knob" width="60" height="46" viewBox="0 0 60 46" fill="none">
+
             <path class="arrow-stroke" d="M 10 10 C 28 8, 44 16, 44 32" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round"/>
+
             <polygon class="arrow-head" points="37,30 44,42 51,30" fill="#00ff66"/>
+
           </svg>
+
         </div>
+
       </div>
+
+
 
       <!-- CRT Tube Screen (Initially shut down) -->
+
       <div class="crt-tube-container power-off">
+
         <div class="crt-scanlines"></div>
+
         <div class="crt-glare"></div>
+
         <div class="crt-vignette"></div>
 
+
+
         <div class="crt-screen-content" id="crt-content" inert aria-hidden="true">
+
           <!-- Initially prepared with Channel 01 (Tracking Approvals) when powered on -->
+
           <div class="crt-project-slide">
+
             <div class="crt-channel-badge"><span class="crt-live-dot"></span>CH 01</div>
+
             <div class="crt-tagline">Correspondence Tracking · 2024 – Present</div>
+
             <h2 class="crt-project-title">Tracking Approvals</h2>
+
             <p class="crt-project-snippet">Enterprise administrative correspondence monitoring and SLA compliance dashboard with live department comparison, presentation mode, and TV kiosk feeds.</p>
+
             <div class="crt-badge-row">
+
               <span class="crt-badge">Next.js</span>
+
               <span class="crt-badge">TypeScript</span>
+
               <span class="crt-badge">Tailwind CSS</span>
+
               <span class="crt-badge">Recharts</span>
+
             </div>
+
             <button class="crt-action-btn" data-project="tracking-approvals">
+
               <span>Inspect Architecture</span>
+
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+
             </button>
+
           </div>
+
         </div>
+
       </div>
+
+
 
       <!-- CRT Side Physical Panel with Rotary Knobs & Speaker -->
+
       <div class="crt-side-panel">
+
         
+
         <div class="knob-section" role="button" tabindex="0" aria-disabled="true" aria-label="UHF channel dial (turn the TV on first)">
+
           <div class="knob-label">UHF CHANNEL</div>
+
           <div class="rotary-knob" title="Click to rotate knob & switch channel">
+
             <div class="knob-marker"></div>
+
           </div>
+
         </div>
+
+
 
         <div class="speaker-grille">
+
           <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+
           <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+
           <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+
           <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+
         </div>
+
+
 
         <div class="power-toggle-btn guide-pulse" role="button" tabindex="0" aria-pressed="false" aria-label="CRT TV power" title="Toggle CRT Power">
+
           <div class="power-switch-led off"></div>
+
           <div class="knob-label">POWER</div>
+
         </div>
 
+
+
       </div>
+
+
 
       <div class="crt-model-badge">MOKURDY · COLOR CRT MK-77 · 60Hz</div>
 
+
+
     </div>
+
+
 
     <!-- Animated Guide Arrow 3: Informs user to navigate via sidebar section changer or next button -->
+
     <div class="hero-scroll-guide" id="crt-guide-3">
+
       <div class="scroll-guide-card">
+
         <div class="guide-card-header">
+
           <span class="guide-pulse-dot"></span>
+
           <span class="guide-card-tag">SECTION CONTROLLER · READY</span>
+
         </div>
+
         <div class="guide-card-title">SWITCH SCENES VIA SIDEBAR</div>
+
         <div class="guide-card-desc">Click the left section changer or the button below to traverse all 7 scenes</div>
+
         <div class="guide-card-shortcuts">
+
           <button type="button" class="guide-pill-link highlight-pill" onclick="window.sectionNav && window.sectionNav.next()" aria-label="Go to next scene">Next Scene ↓</button>
+
           <a href="#journey" class="guide-pill-link">Timeline ↗</a>
+
         </div>
+
       </div>
+
       
+
       <div class="scroll-guide-arrow-container" onclick="window.sectionNav && window.sectionNav.next()" title="Click to advance to next scene">
+
         <span class="guide-arrow-label">NEXT SCENE</span>
+
         <svg class="scroll-down-svg" width="40" height="150" viewBox="0 0 40 150" fill="none">
+
           <line class="flowing-arrow-line" x1="20" y1="6" x2="20" y2="124" stroke="#00ff66" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+
           <polygon class="arrow-head-down" points="8,120 20,144 32,120" fill="#00ff66"/>
+
         </svg>
+
       </div>
+
     </div>
+
+
 
     <!-- Hero Bottom Typographic Statements & CTAs -->
+
     <div class="hero-footer-content">
+
       <h1 class="hero-primary-statement">
+
         Mohammed Iqbal <span class="editorial-serif">Ghaffar</span>
+
       </h1>
+
       <p class="hero-subtitle">
+
         AI Solutions Architect · Operations Lead · Systems Engineer<br>
+
         Translating business complexity into hardened, production-grade autonomous intelligence.
+
       </p>
+
+
 
       <div class="hero-actions-row">
+
         <a href="#journey" class="box start-btn pill-btn-white" style="--w: auto; --h: 52px; --tr: 15%;">
+
           <span class="text">Explore 7-Year Timeline</span>
+
           <div class="btn-icon">
+
             <svg class="svg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path></svg>
+
           </div>
+
           <div class="circle-overlay"></div>
+
         </a>
+
         <a href="assets/Mohammed_Iqbal_CV.pdf" download="Mohammed_Iqbal_CV.pdf" class="box start-btn pill-btn-glass" style="--w: auto; --h: 52px; --tr: 15%;">
+
           <span class="text">Download Master CV</span>
+
           <div class="btn-icon">
+
             <svg class="svg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(90deg);"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path></svg>
+
           </div>
+
           <div class="circle-overlay"></div>
+
         </a>
+
       </div>
+
     </div>
+
+
 
   </section>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 2: HYPERSPACE WARP SPEED TIMELINE (2016 -> CURRENT)
+
        ========================================================================== -->
+
   <section class="hyperspace-journey-section" id="journey">
+
     
+
     <!-- Three.js Real-Time 3D Starfield Warp Tunnel -->
+
     <canvas id="warp-tunnel-canvas"></canvas>
 
+
+
     <div class="warp-content-container">
+
       <div class="warp-tagline">CHRONOLOGY OF INNOVATION · 2016 TO CURRENT</div>
+
       
+
       <!-- Monumental Year Display -->
+
       <div class="monumental-year-display">2024 / CURRENT</div>
 
+
+
       <!-- Floating 3D Milestone Card -->
+
       <div class="milestone-3d-card">
+
         <div class="milestone-header-row">
+
           <div>
+
             <h3 class="milestone-role-title">HTS-HQ Deputy Administrative manager</h3>
+
             <div class="milestone-company-tag">HTS-HQ | Sulaimaniyah , Iraq</div>
+
           </div>
+
           <span class="milestone-category-pill">Administration & Digital Transition</span>
+
         </div>
+
+
 
         <p class="milestone-desc">
+
           Deputy Admin Manager at HTS-HQ since November 2024 to lead The Business administration of the #1 biggest company inside Halabja Group Of Companies, enterprise digital transformation of the Tasks and Daily routine works.
+
         </p>
+
+
 
         <ul class="milestone-highlights-list">
+
           <li>Leading business administration for the #1 biggest enterprise inside Halabja Group of Companies</li>
+
           <li>Directing enterprise digital transformation of administrative tasks and daily routine operations</li>
+
           <li>Managing headquarters administration, digital workflows, and cross-departmental execution</li>
+
         </ul>
+
       </div>
+
+
 
       <!-- Timeline Year Scrubber Bar -->
+
       <div class="timeline-scrubber-bar" role="tablist" aria-label="Career Milestones Timeline">
+
         <div class="timeline-progress-line"></div>
+
         <button class="year-node-btn" role="tab" aria-selected="false" aria-pressed="false" data-year="2016">2016</button>
+
         <button class="year-node-btn" role="tab" aria-selected="false" aria-pressed="false" data-year="2018">2018</button>
+
         <button class="year-node-btn" role="tab" aria-selected="false" aria-pressed="false" data-year="2019">2019</button>
+
         <button class="year-node-btn" role="tab" aria-selected="false" aria-pressed="false" data-year="2021-2023">2021 – 2023</button>
+
         <button class="year-node-btn active" role="tab" aria-selected="true" aria-pressed="true" data-year="2024/current">2024 / CURRENT</button>
+
       </div>
 
+
+
     </div>
+
+
 
   </section>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 3: "4 SYSTEMS SHIPPED" MONOLITH & ROSTER
+
        ========================================================================== -->
+
   <section class="monolith-stats-section" id="deployments">
+
     
+
     <!-- Three.js 3D Molten Obsidian Sculpture Canvas -->
+
     <canvas id="monolith-canvas"></canvas>
 
+
+
     <div class="monolith-layout-grid">
+
       
+
       <!-- Left Peripheral Skill / Architecture Columns -->
+
       <div class="peripheral-column left-col">
-        <div>
-          <div class="peripheral-sublist-title">WEB FRAMEWORKS</div>
-          <ul class="peripheral-items-list">
-            <li>Next.js 15 (App Router)</li>
-            <li>React 19</li>
-            <li>Vite</li>
-            <li>Tailwind CSS (RTL)</li>
-            <li>Recharts</li>
-          </ul>
-        </div>
 
         <div>
-          <div class="peripheral-sublist-title">LANGUAGES & RUNTIMES</div>
+
+          <div class="peripheral-sublist-title">WEB FRAMEWORKS</div>
+
           <ul class="peripheral-items-list">
-            <li>TypeScript</li>
-            <li>JavaScript (ES2024)</li>
-            <li>Kotlin</li>
-            <li>HTML5 / CSS3</li>
+
+            <li>Next.js 15 (App Router)</li>
+
+            <li>React 19</li>
+
+            <li>Vite</li>
+
+            <li>Tailwind CSS (RTL)</li>
+
+            <li>Recharts</li>
+
           </ul>
+
         </div>
+
+
+
+        <div>
+
+          <div class="peripheral-sublist-title">LANGUAGES & RUNTIMES</div>
+
+          <ul class="peripheral-items-list">
+
+            <li>TypeScript</li>
+
+            <li>JavaScript (ES2024)</li>
+
+            <li>Kotlin</li>
+
+            <li>HTML5 / CSS3</li>
+
+          </ul>
+
+        </div>
+
       </div>
+
+
 
       <!-- Center Monolith Massive Typography & Orbital Ring -->
+
       <div class="monolith-center-focal">
+
         <div class="orbital-ring-container">
+
           <div class="orbital-ellipse">
+
             <span class="orbital-star">✦</span>
+
           </div>
+
         </div>
+
+
 
         <div class="monolith-number">4</div>
+
         <div class="monolith-label">SYSTEMS SHIPPED</div>
+
         <p class="monolith-caption">
+
           Enterprise web applications, humanitarian CRM platforms, bilingual retail ERP systems, and a native Android medication reminder — all built and deployed.
+
         </p>
+
       </div>
+
+
 
       <!-- Right Peripheral Enterprise & Operations Columns -->
+
       <div class="peripheral-column right-col">
-        <div>
-          <div class="peripheral-sublist-title">ANDROID & MOBILE</div>
-          <ul class="peripheral-items-list">
-            <li>Jetpack Compose</li>
-            <li>Android SDK</li>
-            <li>Room Database</li>
-            <li>Offline-First Architecture</li>
-          </ul>
-        </div>
 
         <div>
-          <div class="peripheral-sublist-title">DATA & INTEGRATION</div>
+
+          <div class="peripheral-sublist-title">ANDROID & MOBILE</div>
+
           <ul class="peripheral-items-list">
-            <li>ExcelJS</li>
-            <li>Leaflet GIS Mapping</li>
-            <li>date-fns</li>
-            <li>RESTful APIs</li>
-            <li>Vercel Deployments</li>
+
+            <li>Jetpack Compose</li>
+
+            <li>Android SDK</li>
+
+            <li>Room Database</li>
+
+            <li>Offline-First Architecture</li>
+
           </ul>
+
         </div>
+
+
+
+        <div>
+
+          <div class="peripheral-sublist-title">DATA & INTEGRATION</div>
+
+          <ul class="peripheral-items-list">
+
+            <li>ExcelJS</li>
+
+            <li>Leaflet GIS Mapping</li>
+
+            <li>date-fns</li>
+
+            <li>RESTful APIs</li>
+
+            <li>Vercel Deployments</li>
+
+          </ul>
+
+        </div>
+
       </div>
 
+
+
     </div>
+
+
 
   </section>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 4: "SPECIAL PROJECTS" & 3D CYLINDRICAL CAROUSEL
+
        ========================================================================== -->
+
   <section class="special-projects-section" id="projects">
+
     
+
     <div class="special-projects-header">
+
       <h2 class="editorial-headline-split">
+
         SPECIAL <span class="slash">/</span> <span class="serif-italic">Projects</span>
+
       </h2>
+
       <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+
         Click any card or tab to inspect architectural case studies & live systems
+
       </p>
+
+
 
       <!-- Project Quick Selector Tabs -->
+
       <div class="project-pill-nav" role="tablist" aria-label="Special Projects Navigation">
+
         <button class="project-tab-btn active" role="tab" aria-selected="true" data-index="0">
+
           <span class="tab-index">01</span>
+
           <span class="tab-title">Tracking Approvals</span>
+
         </button>
+
         <button class="project-tab-btn" role="tab" aria-selected="false" data-index="1">
+
           <span class="tab-index">02</span>
+
           <span class="tab-title">Charity NGO Web</span>
+
         </button>
+
         <button class="project-tab-btn" role="tab" aria-selected="false" data-index="2">
+
           <span class="tab-index">03</span>
+
           <span class="tab-title">CRM & Warehouse ERP</span>
+
         </button>
+
         <button class="project-tab-btn" role="tab" aria-selected="false" data-index="3">
+
           <span class="tab-index">04</span>
+
           <span class="tab-title">Habakam Android APK</span>
+
         </button>
+
       </div>
+
     </div>
+
+
 
     <!-- 3D Stage Container -->
+
     <div class="carousel-stage-container">
+
       
+
       <!-- Central Morphing Fluid Sphere Canvas -->
+
       <canvas id="sphere-canvas"></canvas>
 
+
+
       <div class="carousel-rotator" role="region" aria-roledescription="carousel" aria-label="Projects 3D Coverflow">
+
         
+
         <!-- Card 1: Tracking Approvals -->
+
         <div class="carousel-project-card" role="group" aria-roledescription="slide" aria-label="Project 1 of 4: Tracking Approvals" data-project="tracking-approvals">
+
           <div class="card-image-wrap">
+
             <span class="card-pill-tag">SLA ANALYTICS</span>
+
             <img src="assets/images/projects/tracking_dashboard.png" alt="Tracking Approvals Platform">
+
           </div>
+
           <div class="card-body-content">
+
             <div>
+
               <h3 class="card-title">Tracking Approvals</h3>
+
               <p class="card-snippet">Administrative letter tracking and SLA turnaround compliance intelligence with live TV kiosk feeds.</p>
+
             </div>
+
             <div class="card-footer-meta">
+
               <a href="https://trackingapprovals.vercel.app" target="_blank" rel="noopener" class="card-link" onclick="event.stopPropagation()">
+
                 <span>trackingapprovals.vercel.app</span>
+
                 <span class="card-external-arrow">↗</span>
+
               </a>
+
               <span class="card-view-indicator">Case Study ↗</span>
+
             </div>
+
           </div>
+
         </div>
+
+
 
         <!-- Card 2: Charity NGO Web -->
+
         <div class="carousel-project-card" role="group" aria-roledescription="slide" aria-label="Project 2 of 4: Charity NGO Web" data-project="charity-ngo">
+
           <div class="card-image-wrap">
+
             <span class="card-pill-tag">AID CRM & GIS</span>
+
             <img src="assets/images/projects/charity_dashboard.png" alt="Charity NGO Platform">
+
           </div>
+
           <div class="card-body-content">
+
             <div>
+
               <h3 class="card-title">Charity NGO Web</h3>
+
               <p class="card-snippet">Humanitarian aid tracking platform with confidential dossiers, relief inventory, and Leaflet GIS mapping.</p>
+
             </div>
+
             <div class="card-footer-meta">
+
               <a href="https://charityngoweb.vercel.app" target="_blank" rel="noopener" class="card-link" onclick="event.stopPropagation()">
+
                 <span>charityngoweb.vercel.app</span>
+
                 <span class="card-external-arrow">↗</span>
+
               </a>
+
               <span class="card-view-indicator">Case Study ↗</span>
+
             </div>
+
           </div>
+
         </div>
+
+
 
         <!-- Card 3: CRM & Warehouse ERP -->
+
         <div class="carousel-project-card" role="group" aria-roledescription="slide" aria-label="Project 3 of 4: CRM & Warehouse ERP" data-project="crm-erp">
+
           <div class="card-image-wrap">
+
             <span class="card-pill-tag">COMMERCE ERP</span>
+
             <img src="assets/images/projects/crm_dashboard.png" alt="CRM & Warehouse ERP">
+
           </div>
+
           <div class="card-body-content">
+
             <div>
+
               <h3 class="card-title">CRM & Warehouse ERP</h3>
+
               <p class="card-snippet">Bilingual Kurdish/English bedding & retail ERP with multi-branch stock transfers and thermal POS receipts.</p>
+
             </div>
+
             <div class="card-footer-meta">
+
               <a href="https://crmwebapp-xi.vercel.app" target="_blank" rel="noopener" class="card-link" onclick="event.stopPropagation()">
+
                 <span>crmwebapp-xi.vercel.app</span>
+
                 <span class="card-external-arrow">↗</span>
+
               </a>
+
               <span class="card-view-indicator">Case Study ↗</span>
+
             </div>
+
           </div>
+
         </div>
+
+
 
         <!-- Card 4: Habakam Android APK -->
+
         <div class="carousel-project-card" role="group" aria-roledescription="slide" aria-label="Project 4 of 4: Habakam Android APK" data-project="habakam">
+
           <div class="card-image-wrap">
+
             <span class="card-pill-tag">ANDROID APK</span>
+
             <img src="assets/images/projects/habakam_app_screen.png" alt="Habakam Kurdish Medication Reminder APK" style="object-fit: cover; object-position: top center;">
+
           </div>
+
           <div class="card-body-content">
+
             <div>
+
               <h3 class="card-title">Habakam Android APK</h3>
+
               <p class="card-snippet">Kurdish medication reminder application with spoken voice alarms, pill photo identification, and Room DB.</p>
+
             </div>
+
             <div class="card-footer-meta">
+
               <span class="card-link non-link">
+
                 <span>Kotlin · Jetpack Compose</span>
+
               </span>
+
               <span class="card-view-indicator">Case Study ↗</span>
+
             </div>
+
           </div>
+
         </div>
+
+
 
       </div>
 
+
+
     </div>
+
+
 
     <!-- Carousel Controls -->
+
     <div class="carousel-nav-controls">
+
       <button class="carousel-nav-btn prev" id="carousel-prev" aria-label="Previous Project">
+
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+
         <span>PREV</span>
+
       </button>
+
+
 
       <div class="carousel-counter-wrap">
+
         <span class="carousel-counter-current">01</span>
+
         <span class="carousel-counter-divider">/</span>
+
         <span class="carousel-counter-total">04</span>
+
       </div>
+
+
 
       <div class="carousel-dots" role="tablist" aria-label="Project slide selector dots">
+
         <span class="carousel-dot active" role="tab" tabindex="0" aria-label="Project 1: Tracking Approvals" data-index="0" title="Tracking Approvals"></span>
+
         <span class="carousel-dot" role="tab" tabindex="0" aria-label="Project 2: Charity NGO Web" data-index="1" title="Charity NGO Web"></span>
+
         <span class="carousel-dot" role="tab" tabindex="0" aria-label="Project 3: CRM & Warehouse ERP" data-index="2" title="CRM & Warehouse ERP"></span>
+
         <span class="carousel-dot" role="tab" tabindex="0" aria-label="Project 4: Habakam Android APK" data-index="3" title="Habakam Android APK"></span>
+
       </div>
+
+
 
       <button class="carousel-nav-btn next" id="carousel-next" aria-label="Next Project">
+
         <span>NEXT</span>
+
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+
       </button>
+
     </div>
+
+
 
   </section>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 5: EDITORIAL CASE STUDY DRAWER (FULLSCREEN MODAL)
+
        ========================================================================== -->
+
   <div class="case-study-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-label="Project Case Study Details">
+
     <div class="case-drawer-container">
+
       
+
       <button class="drawer-back-btn" onclick="window.closeProjectDrawer()" aria-label="Close case study and return to projects">
+
         ← Back to Projects
+
       </button>
+
+
 
       <div class="case-study-hero">
+
         <span class="case-pill-badge">ANDROID APK & HEALTHCARE</span>
+
         <h2 class="case-study-title">Habakam — Android Medication Reminder APK</h2>
+
         
+
         <div class="case-meta-grid">
+
           <!-- Filled dynamically via JS -->
+
         </div>
+
+
 
         <div class="case-narrative-content">
+
           <!-- Filled dynamically via JS -->
+
         </div>
+
+
 
         <div class="case-gallery-grid">
+
           <!-- Filled dynamically via JS -->
+
         </div>
+
       </div>
 
+
+
     </div>
+
   </div>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 6: DUNE HORIZON & EDITORIAL STATEMENTS
+
        ========================================================================== -->
+
   <section class="dune-philosophy-section" id="philosophy">
+
     
+
     <!-- Vertical Starburst Light Beams -->
+
     <div class="starburst-beam-origin">
+
       <div class="starburst-glimmer-star">✦</div>
+
       <div class="starburst-vertical-cone"></div>
+
     </div>
+
+
 
     <!-- 3D Dune Terrain Horizon Canvas -->
+
     <canvas id="terrain-canvas"></canvas>
 
+
+
     <div class="philosophy-typography-deck">
+
       <h2 class="deck-lead-sans">WE'RE AN IDEAL MATCH IF YOU</h2>
+
       <span class="deck-lead-serif">Strive for Extraordinary Systems</span>
+
       <p class="deck-body-quote">
+
         "True engineering excellence isn't just about building functional code—it is the discipline of eliminating ambiguity, enforcing mathematical truth, and constructing platforms that scale under pressure without excuses."
+
       </p>
 
+
+
       <div style="display: flex; justify-content: center; gap: 1rem;">
+
         <a href="#contact" class="box start-btn pill-btn-white" style="--w: auto; --h: 52px; --tr: 15%;">
+
           <span class="text">Initiate Discussion</span>
+
           <div class="btn-icon">
+
             <svg class="svg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path></svg>
+
           </div>
+
           <div class="circle-overlay"></div>
+
         </a>
+
       </div>
+
     </div>
 
+
+
   </section>
+
+
+
 
 
   <!-- ==========================================================================
+
        SCENE 7: CERTIFICATIONS VAULT (HOLOGRAPHIC 3D TOKENS)
+
        ========================================================================== -->
+
   <section class="certifications-section" id="certifications">
+
     
+
     <div class="cert-section-header">
+
       <div class="warp-tagline">VERIFIED ARCHIVES</div>
+
       <h2 class="editorial-headline-split">
+
         CREDENTIALS <span class="slash">/</span> <span class="serif-italic">Honors</span>
+
       </h2>
+
       <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem;">
+
         10+ verified certifications spanning Agentic AI, Machine Learning, Entrepreneurship, and Mathematics.
+
       </p>
+
     </div>
+
+
 
     <div class="cert-grid-layout">
+
       
+
       <!-- Cert 1: Google Antigravity Agentic AI -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Google Antigravity Agentic Workflow Certificate" data-highres="assets/certificates/cert_07_google_antigravity_agentic_workflows.png">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_07_google_antigravity_agentic_workflows.png" alt="Google Antigravity Agentic AI Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">Google Antigravity</div>
+
           <h3 class="cert-name">The Google Antigravity Agentic Workflow (Plan · Execute · Verify)</h3>
+
           <div class="cert-date-meta">Issued 2025 · Verified Agentic Architecture</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 2: Building Agentic AI Systems -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Building Agentic AI Systems Certificate" data-highres="assets/certificates/cert_06_building_agentic_ai_systems.png">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_06_building_agentic_ai_systems.png" alt="Building Agentic AI Systems Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">LinkedIn Learning</div>
+
           <h3 class="cert-name">Building Agentic AI Systems with Multi-Agent Reasoning</h3>
+
           <div class="cert-date-meta">Issued 2025 · Multi-Agent Autonomy</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 3: Applied Machine Learning -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Applied Machine Learning Certificate" data-highres="assets/certificates/cert_08_applied_machine_learning.png">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_08_applied_machine_learning.png" alt="Applied Machine Learning Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">DeepLearning.AI</div>
+
           <h3 class="cert-name">Applied Machine Learning: Supervised Learning Models</h3>
+
           <div class="cert-date-meta">Issued 2025 · Deep Learning Core</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 4: AI-Powered People Manager -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Become an AI-Powered People & Engineering Manager Certificate" data-highres="assets/certificates/cert_09_ai_powered_people_manager.png">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_09_ai_powered_people_manager.png" alt="AI-Powered People Manager Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">LinkedIn Learning</div>
+
           <h3 class="cert-name">Become an AI-Powered People & Engineering Manager</h3>
+
           <div class="cert-date-meta">Issued 2025 · Leadership & Operations</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 5: PMI Productivity AI -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Boost Productivity with Generative AI Tools for Projects Certificate" data-highres="assets/certificates/cert_10_productivity_ai_tools_pmi.png">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_10_productivity_ai_tools_pmi.png" alt="PMI AI Productivity Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">Project Management Institute (PMI)</div>
+
           <h3 class="cert-name">Boost Productivity with Generative AI Tools for Projects</h3>
+
           <div class="cert-date-meta">Issued 2024 · Enterprise Delivery</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 6: Five One Labs & UNICEF -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Social Entrepreneurship Business Incubation Fellowship Certificate" data-highres="assets/certificates/cert_01_entrepreneurship_51labs_unicef.jpg">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_01_entrepreneurship_51labs_unicef.jpg" alt="Social Entrepreneurship Fellowship Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">Five One Labs & UNICEF</div>
+
           <h3 class="cert-name">Social Entrepreneurship Business Incubation Fellowship</h3>
+
           <div class="cert-date-meta">Issued 2019 · Venture Strategy</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 7: Kangaroo Math Competition -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View International Kangaroo Math Competition Honor Award" data-highres="assets/certificates/cert_05_math_contest_aksf.jpg">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_05_math_contest_aksf.jpg" alt="Math Contest Honor Award Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">AKSF Kangaroo Math</div>
+
           <h3 class="cert-name">International Kangaroo Math Competition Honor Award</h3>
+
           <div class="cert-date-meta">Issued 2016 · Mathematical Logic</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 8: Turkish Language Fluency -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View Turkish Language Fluency Certification" data-highres="assets/certificates/cert_03_turkish_language_b1_edexcel.jpg">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_03_turkish_language_b1_edexcel.jpg" alt="Turkish Language Fluency Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">Edexcel & TÖMER</div>
+
           <h3 class="cert-name">Turkish Language Fluency Certification (B1 Intermediate)</h3>
+
           <div class="cert-date-meta">Issued 2016 · Multilingual Fluency</div>
+
         </div>
+
       </div>
+
+
 
       <!-- Cert 9: English Contest Silver Medal -->
+
       <div class="cert-token-card" role="button" tabindex="0" aria-label="View English Language Proficiency Contest Silver Medal Award" data-highres="assets/certificates/cert_02_english_contest_silver_medal.jpg">
+
         <div class="cert-thumbnail-box">
+
           <img src="assets/certificates/cert_02_english_contest_silver_medal.jpg" alt="English Medal Award Certificate" loading="lazy">
+
           <span class="cert-zoom-pill">Zoom ⊕</span>
+
         </div>
+
         <div class="cert-body-box">
+
           <div class="cert-issuer-tag">Regional Academic Board</div>
+
           <h3 class="cert-name">Silver Medalist: English Language Proficiency Contest</h3>
+
           <div class="cert-date-meta">Issued 2016 · Professional English</div>
+
         </div>
+
       </div>
 
+
+
     </div>
+
+
 
   </section>
 
+
+
   <!-- Lightbox Zoom Modal -->
+
   <div class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Certificate Image Zoom Modal">
+
     <div class="lightbox-dialog">
+
       <button class="lightbox-close-btn" aria-label="Close certificate preview">Close ✕</button>
+
       <div class="lightbox-img-wrap">
+
         <img src="" alt="Certificate Preview">
+
       </div>
+
       <div class="lightbox-caption-text"></div>
+
     </div>
+
   </div>
 
 
+
+
+
   <!-- ==========================================================================
+
        SCENE 8: CONTACT TERMINAL & FOOTER
+
        ========================================================================== -->
+
   <section class="contact-footer-section" id="contact">
+
     
+
     <div class="contact-card-box">
+
       <div class="warp-tagline">INITIATE PARTNERSHIP</div>
+
       <h2 class="contact-title-monument">Let's Build Something Extraordinary</h2>
+
       <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto; line-height: 1.6;">
+
         Available for AI Solutions Leadership, Enterprise Technical Delivery, and Autonomous Agent Architectures in Riyadh, the GCC, and globally.
+
       </p>
 
+
+
       <div class="contact-channels-grid">
+
         <a href="mailto:moham.iqbal99@gmail.com" class="channel-link-card" title="Direct Email: moham.iqbal99@gmail.com">
+
           <div class="channel-label">Direct Email</div>
+
           <div class="channel-val">moham.iqbal99<wbr>@gmail.com</div>
+
         </a>
+
+
 
         <a href="https://www.linkedin.com/in/mokurdy" target="_blank" rel="noopener" class="channel-link-card" title="LinkedIn Profile: linkedin.com/in/mokurdy">
+
           <div class="channel-label">LinkedIn Profile</div>
+
           <div class="channel-val">linkedin.com/in/<wbr>mokurdy</div>
+
         </a>
+
+
 
         <a href="https://github.com/mohamediqbalghaffar" target="_blank" rel="noopener" class="channel-link-card" title="GitHub Repos: github.com/mohamediqbalghaffar">
+
           <div class="channel-label">GitHub Repos</div>
+
           <div class="channel-val">github.com/<wbr>mohamediqbalghaffar</div>
+
         </a>
+
       </div>
+
+
 
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+
         <a href="mailto:moham.iqbal99@gmail.com?subject=Executive%20Opportunity%20-%20Mohammed%20Iqbal" class="box start-btn pill-btn-white" style="--w: auto; --h: 52px; --tr: 15%;">
+
           <span class="text">Send Direct Message</span>
+
           <div class="btn-icon">
+
             <svg class="svg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path></svg>
+
           </div>
+
           <div class="circle-overlay"></div>
+
         </a>
+
         <a href="assets/Mohammed_Iqbal_CV.pdf" download="Mohammed_Iqbal_CV.pdf" class="box start-btn pill-btn-glass" style="--w: auto; --h: 52px; --tr: 15%;">
+
           <span class="text">Download Master CV</span>
+
           <div class="btn-icon">
+
             <svg class="svg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(90deg);"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path></svg>
+
           </div>
+
           <div class="circle-overlay"></div>
+
         </a>
+
       </div>
+
     </div>
 
+
+
     <footer class="site-bottom-footer">
+
       <div>
+
         © 2026 Mohammed Iqbal Ghaffar (mokurdy). Built with precision, Three.js & Agentic AI.
+
       </div>
+
       <div class="footer-socials">
+
         <a href="https://www.linkedin.com/in/mokurdy" target="_blank" rel="noopener">LinkedIn</a>
+
         <span style="color: var(--border-medium);">·</span>
+
         <a href="https://github.com/mohamediqbalghaffar" target="_blank" rel="noopener">GitHub</a>
+
         <span style="color: var(--border-medium);">·</span>
+
         <a href="assets/Mohammed_Iqbal_CV.pdf" download="Mohammed_Iqbal_CV.pdf">Master CV</a>
+
       </div>
+
     </footer>
+
+
 
   </section>
 
+
+
   <!-- Liquid Glass Spring Physics Filters (SVG Filter Defs) -->
+
   <svg color-interpolation-filters="sRGB" style="position: absolute; width: 0; height: 0; pointer-events: none; opacity: 0;" aria-hidden="true">
+
     <filter id="round">
+
       <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"></feGaussianBlur>
+
       <feComponentTransfer in="blur" result="threshold">
+
         <feFuncA type="gamma" amplitude="60" exponent="8" offset="-2"></feFuncA>
+
       </feComponentTransfer>
+
       <feComposite in="SourceGraphic" operator="atop"></feComposite>
+
     </filter>
+
   </svg>
 
+
+
   <!-- Core Interactive Script -->
+
   <script src="assets/js/main.js?v=4.7"></script>
 
+
+
 </body>
+
 </html>
+

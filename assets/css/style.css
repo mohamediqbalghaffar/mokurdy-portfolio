@@ -827,88 +827,394 @@ img, video {
   stroke: rgba(255, 255, 255, 0.4);
 }
 
-/* Floating Audio Player Card (Right of Desk) */
-.floating-player-card {
+/* ==========================================================================
+   FLOATING LIQUID GOOEY CAPSULE DOCK (REVERSE-ENGINEERED COMPONENT)
+   Fluid metaballs, morphing center toggle, and vertical rolling-text ticker
+   ========================================================================== */
+
+:root {
+  --dock-pill-bg: #fcfcfc;
+  --dock-pill-text: #18181b;
+  --dock-pill-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --dock-spring-ease: cubic-bezier(0.58, 0, 0.43, 1);
+  --dock-roll-ease: cubic-bezier(0.82, 0.08, 0.29, 1);
+}
+
+.goo-dock-svg-defs {
   position: absolute;
-  right: max(4vw, 5%);
-  top: 28%;
-  width: 140px;
-  height: 200px;
-  border: 1px solid var(--border-medium);
-  border-radius: 8px;
-  background: rgba(10, 10, 10, 0.7);
-  backdrop-filter: blur(12px);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Main Liquid Dock Root Container */
+.liquid-dock-root {
+  position: absolute;
+  right: max(10vw, 195px);
+  top: 26%;
+  width: 44px;
+  height: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 1.5rem 1rem;
-  z-index: 10;
-  will-change: transform, scale;
-  transition: scale var(--liquid-physics-duration) var(--liquid-physics-spring), transform var(--liquid-physics-duration) var(--liquid-physics-spring), border-color 0.3s, box-shadow 0.3s;
+  justify-content: center;
+  z-index: 25;
+  user-select: none;
+  transition: right 0.4s ease;
+}
+
+.liquid-dock-root.is-expanded {
+  transform: none;
+}
+
+/* Looping Idle Radar Pulse Aura */
+.dock-idle-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  border-radius: 50%;
+  background: rgba(252, 252, 252, 0.35);
+  pointer-events: none;
+  z-index: 0;
+  animation: dock-pulse-loop 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  transition: opacity 0.3s ease;
+}
+
+.liquid-dock-root.is-expanded .dock-idle-pulse,
+.liquid-dock-root.is-mid .dock-idle-pulse {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes dock-pulse-loop {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  70%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Filter Layer (where the liquid metaball fusion happens) */
+.liquid-dock-filter-layer {
+  position: relative;
+  filter: url(#goo-dock-filter);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.65s var(--dock-spring-ease);
+}
+
+.liquid-dock-root.is-expanded .liquid-dock-filter-layer {
+  width: 390px;
+}
+
+/* Center Morphing Button (Circle Disc <-> X Close) */
+.dock-center-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--dock-pill-bg);
+  box-shadow: var(--dock-pill-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  z-index: 10;
+  border: none;
+  outline: none;
+  padding: 0;
+  transition: transform var(--liquid-physics-duration, 0.4s) var(--liquid-physics-spring, cubic-bezier(0.175, 0.885, 0.32, 1.275)),
+              box-shadow 0.25s ease;
 }
 
-.floating-player-card:hover {
-  border-color: var(--border-bright);
-  transform: translateY(-6px);
-  scale: 1.04;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.1);
+.dock-center-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 12px 35px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-.floating-player-card:active,
-.floating-player-card.liquid-pressed {
-  transition-timing-function: ease-out !important;
-  transition-duration: var(--liquid-physics-compress) !important;
-  scale: 0.92 !important;
-  transform: translateY(-2px) scale(0.92) !important;
+.dock-center-btn:active,
+.dock-center-btn.liquid-pressed {
+  transform: translate(-50%, -50%) scale(0.92) !important;
+  transition-duration: var(--liquid-physics-compress, 0.12s) !important;
 }
 
-.player-heart-icon {
-  width: 32px;
+/* Idle Equalizer Bars in Center Button */
+.dock-idle-icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  transition: opacity 0.25s ease, transform 0.3s var(--dock-spring-ease);
+}
+
+.dock-idle-icon .eq-bar {
+  width: 2.5px;
+  background: var(--dock-pill-text);
+  border-radius: 2px;
+}
+
+.dock-idle-icon .eq-bar:nth-child(1) { height: 8px; animation: eq-bounce 1.2s ease-in-out infinite 0.1s; }
+.dock-idle-icon .eq-bar:nth-child(2) { height: 14px; animation: eq-bounce 1.2s ease-in-out infinite 0.3s; }
+.dock-idle-icon .eq-bar:nth-child(3) { height: 10px; animation: eq-bounce 1.2s ease-in-out infinite 0.2s; }
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.6); }
+  50% { transform: scaleY(1.3); }
+}
+
+.liquid-dock-root.is-expanded .dock-idle-icon,
+.liquid-dock-root.is-mid .dock-idle-icon {
+  opacity: 0;
+  transform: scale(0.5) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Close (X) Line Segments in Center Button */
+.dock-close-icon {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.dock-close-line {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 2px;
+  background: var(--dock-pill-text);
+  border-radius: 1px;
+  transform-origin: center center;
+  transition: transform 0.5s var(--dock-spring-ease);
+}
+
+.dock-close-line.line-1 { transform: rotate(0deg); }
+.dock-close-line.line-2 { transform: rotate(0deg); }
+
+.liquid-dock-root.is-expanded .dock-close-icon,
+.liquid-dock-root.is-mid .dock-close-icon {
+  opacity: 1;
+}
+
+.liquid-dock-root.is-expanded .dock-close-line.line-1 { transform: rotate(45deg); }
+.liquid-dock-root.is-expanded .dock-close-line.line-2 { transform: rotate(-45deg); }
+
+/* Capsule Pill Items */
+.dock-pill-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   height: 32px;
-  stroke: #ffffff;
-  fill: transparent;
-  transition: all 0.3s ease;
+  background: var(--dock-pill-bg);
+  border-radius: 100px;
+  box-shadow: var(--dock-pill-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 5;
+  border: none;
+  outline: none;
+  padding: 0 16px;
+  transform: translate(-50%, -50%) scale(0.35);
+  transition: transform 0.65s var(--dock-spring-ease),
+              box-shadow 0.25s ease,
+              background 0.3s ease;
+  will-change: transform;
 }
 
-.floating-player-card:hover .player-heart-icon {
-  fill: #ef4444;
-  stroke: #ef4444;
-  transform: scale(1.15);
+/* Individual Pill Target Offsets */
+.dock-pill-item.pill-1 {
+  width: 70px;
+  --target-x: -136px;
+  --mid-x: -58px;
 }
 
-.floating-player-card.playing {
-  border-color: #00ff66;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 255, 102, 0.45);
+.dock-pill-item.pill-2 {
+  width: 70px;
+  --target-x: -62px;
+  --mid-x: -26px;
 }
 
-.floating-player-card.playing .player-heart-icon {
-  fill: #ef4444;
-  stroke: #ef4444;
-  animation: player-heart-pulse 0.65s ease-in-out infinite;
+.dock-pill-item.pill-3 {
+  width: 82px;
+  --target-x: 68px;
+  --mid-x: 30px;
 }
 
-@keyframes player-heart-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.3); }
+.dock-pill-item.pill-4 {
+  width: 78px;
+  --target-x: 154px;
+  --mid-x: 66px;
 }
 
-.player-time-tag {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
+/* Collapsed: completely tucked behind center */
+.liquid-dock-root:not(.is-expanded):not(.is-mid) .dock-pill-item {
+  transform: translate(-50%, -50%) scale(0.3);
+  pointer-events: none;
+}
+
+/* Mid State: budding out to form liquid metaball necks */
+.liquid-dock-root.is-mid .dock-pill-item {
+  transform: translate(calc(-50% + var(--mid-x)), -50%) scale(0.75);
+  pointer-events: none;
+}
+
+/* Expanded State: snapped free to crisp separate pill capsules */
+.liquid-dock-root.is-expanded .dock-pill-item {
+  transform: translate(calc(-50% + var(--target-x)), -50%) scale(1);
+}
+
+.dock-pill-item:hover {
+  transform: translate(calc(-50% + var(--target-x)), -50%) scale(1.06) !important;
+  box-shadow: 0 12px 35px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dock-pill-item:active,
+.dock-pill-item.liquid-pressed {
+  transform: translate(calc(-50% + var(--target-x)), -50%) scale(0.94) !important;
+  transition-duration: var(--liquid-physics-compress, 0.12s) !important;
+}
+
+/* Rolling Text Slot Machine */
+.dock-rolling-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 14px;
+  line-height: 14px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.05em;
-  color: #ffffff;
-}
-
-.player-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--dock-pill-text);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
+/* Text fades in only once pills snap separate in expanded state */
+.liquid-dock-root.is-expanded .dock-rolling-label {
+  opacity: 1;
+  transition-delay: 0.18s;
+}
+
+.rolling-char-slot {
+  display: inline-block;
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+}
+
+.rolling-char-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.5s var(--dock-roll-ease);
+  transition-delay: calc(var(--char-i) * 30ms);
+  transform: translateY(0%);
+}
+
+.dock-pill-item:hover .rolling-char-inner {
+  transform: translateY(-50%);
+}
+
+.rolling-char-up,
+.rolling-char-down {
+  display: block;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* Subtitle Label Below Idle Button */
+.dock-subtitle-label {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s var(--dock-spring-ease);
+}
+
+.dock-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00ff66;
+  box-shadow: 0 0 8px #00ff66;
+  animation: live-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.liquid-dock-root.is-expanded .dock-subtitle-label,
+.liquid-dock-root.is-mid .dock-subtitle-label {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+}
+
+/* Playing Synth Active State */
+.liquid-dock-root.playing .dock-center-btn {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 255, 102, 0.55);
+}
+
+.dock-pill-item.playing-synth {
+  background: #00ff66 !important;
+  color: #000000 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 255, 102, 0.6) !important;
+}
+
+.dock-pill-item.playing-synth .dock-rolling-label {
+  color: #000000 !important;
+}
+
+/* Muted Sound Indicator */
+.dock-pill-item.is-muted {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4) !important;
+}
+
+.dock-pill-item.is-muted .dock-rolling-label {
+  color: #ffffff !important;
+}
 /* ==========================================================================
    RETRO CRT TELEVISION CONSOLE & PHYSICAL CONTROLS
    ========================================================================== */
@@ -1900,7 +2206,7 @@ img, video {
   .crt-tube-container {
     max-height: 295px;
   }
-  .floating-player-card {
+  .liquid-dock-root {
     display: none;
   }
   .hero-scroll-guide {
@@ -3710,7 +4016,7 @@ img, video {
 
 /* --- Responsive Breakpoints --- */
 @media (max-width: 900px) {
-  .floating-player-card {
+  .liquid-dock-root {
     display: none;
   }
 }
@@ -4308,7 +4614,7 @@ img, video {
     max-width: 760px;
   }
 
-  .floating-player-card {
+  .liquid-dock-root {
     right: max(6vw, calc(50% - 660px));
   }
 
@@ -4370,7 +4676,7 @@ img, video {
     opacity: 0.5;
   }
 
-  .floating-player-card {
+  .liquid-dock-root {
     top: 20%;
     width: 115px;
     height: 155px;
@@ -4580,7 +4886,7 @@ img, video {
    ZONE 3: TABLET & SQUARE DISPLAYS (aspect-ratio 0.85/1 to 4/3)
    -------------------------------------------------------------------------- */
 @media (max-aspect-ratio: 4/3) and (min-aspect-ratio: 0.85/1), [data-aspect-zone="tablet-landscape"], [data-aspect-zone="square-tablet"] {
-  .floating-player-card {
+  .liquid-dock-root {
     display: none;
   }
 
@@ -4650,7 +4956,7 @@ img, video {
     margin-top: 0;
   }
 
-  .floating-player-card {
+  .liquid-dock-root {
     display: none;
   }
 }
