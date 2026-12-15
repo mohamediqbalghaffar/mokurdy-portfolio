@@ -21,16 +21,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5.0">
+<link rel="stylesheet" href="/assets/css/site.css?v=6.0">
 <noscript><style>
 .stage{height:auto}.stage__pin{position:static;height:auto;display:grid;gap:3rem;padding-block:3rem}
 .chapter{position:static;opacity:1;pointer-events:auto;padding-block:0}
-#scene,.rail,.cue,.tag3d,.sys__tabs{display:none}.sys__name{display:block}
+#scene,.stage__view,.rail,.cue,.tag3d,.sys__tabs{display:none}.sys__name{display:block}
+.chapter__copy{width:min(46rem,100%);background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;pointer-events:auto}.chapter__copy::before{display:none}
 </style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohammed Iqbal Ghaffar", "alternateName": "mokurdy", "url": "https://mokurdy.vercel.app/", "image": "https://mokurdy.vercel.app/assets/images/avatar.jpg", "email": "mailto:moham.iqbal99@gmail.com", "jobTitle": "Deputy Administrative Manager", "worksFor": {"@type": "Organization", "name": "HTS-HQ, Halabja Group of Companies"}, "address": {"@type": "PostalAddress", "addressLocality": "Sulaimaniyah", "addressCountry": "IQ"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Halabja"}, "knowsLanguage": ["ckb", "ar", "en", "tr"], "sameAs": ["https://www.linkedin.com/in/mokurdy", "https://github.com/mohamediqbalghaffar"]}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="/assets/js/scene.js?v=5.0" defer></script>
-<script src="/assets/js/site.js?v=5.0" defer></script>
+<script src="/assets/js/scene.js?v=6.0" defer></script>
+<script src="/assets/js/site.js?v=6.0" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -72,9 +73,9 @@
 </dialog>
 
 <main id="main">
-  <section class="stage" id="story" aria-label="The story, in six chapters">
+  <section class="stage" id="story" aria-label="The story, in six chapters" data-shots="/assets/images/work/tracking-dashboard-960.jpg,/assets/images/work/charity-dashboard-960.jpg,/assets/images/work/crm-dashboard-960.jpg,/assets/images/work/habakam-screen-500.jpg">
     <div class="stage__pin" id="pin">
-      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="stage__view" id="view"><canvas id="scene" aria-hidden="true"></canvas></div>
       <p class="gl-note">The 3D scene needs WebGL, which this browser does not offer, so the six chapters are shown as plain sections.</p>
 
       <article class="chapter chapter--side" data-k="0">
@@ -174,12 +175,12 @@
         </div>
       </article>
 
-      <button class="tag3d" type="button" data-year="0"><b class="num">2015–18</b><span>School</span></button>
-      <button class="tag3d" type="button" data-year="1"><b class="num">2018–21</b><span>Halabja Glory</span></button>
-      <button class="tag3d" type="button" data-year="2"><b class="num">2020–21</b><span>Five One Labs</span></button>
-      <button class="tag3d" type="button" data-year="3"><b class="num">2021–24</b><span>Bed Art Group</span></button>
-      <button class="tag3d" type="button" data-year="4"><b class="num">2024</b><span>Islamic Relief</span></button>
-      <button class="tag3d" type="button" data-year="5"><b class="num">2024–now</b><span>HTS-HQ</span></button>
+      <button class="tag3d tag3d--year" type="button" data-year="0"><b class="num">2015–18</b><span>School</span></button>
+      <button class="tag3d tag3d--year" type="button" data-year="1"><b class="num">2018–21</b><span>Halabja Glory</span></button>
+      <button class="tag3d tag3d--year" type="button" data-year="2"><b class="num">2020–21</b><span>Five One Labs</span></button>
+      <button class="tag3d tag3d--year" type="button" data-year="3"><b class="num">2021–24</b><span>Bed Art Group</span></button>
+      <button class="tag3d tag3d--year" type="button" data-year="4"><b class="num">2024</b><span>Islamic Relief</span></button>
+      <button class="tag3d tag3d--year" type="button" data-year="5"><b class="num">2024–now</b><span>HTS-HQ</span></button>
 
       <nav class="rail" aria-label="Story chapters">
         <button type="button" data-k="0" aria-current="true"><span class="rail__t">Loose</span><span class="rail__n">01</span></button>
