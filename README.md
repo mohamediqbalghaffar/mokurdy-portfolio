@@ -1,56 +1,79 @@
-# Mohammed Iqbal Ghaffar (Mokurdy) - Executive Portfolio
+# mokurdy: Mohammed Iqbal Ghaffar's portfolio
 
-A modern, responsive, high-performance portfolio web application showcasing the product leadership, agentic AI systems, enterprise Odoo ERP solutions, and verified credentials of **Mohammed Iqbal Ghaffar**.
+**Live:** [mokurdy.vercel.app](https://mokurdy.vercel.app)
 
-**Live Deployment**: [https://mokurdy.vercel.app](https://mokurdy.vercel.app)
+The portfolio of Mohammed Iqbal Ghaffar, deputy administrative manager at HTS-HQ in Sulaimaniyah and builder of four shipped systems. The design idea is *paper to system*: a three.js scene of paper sheets follows the scroll and turns into the products and the career route.
 
----
+## What is on the site
 
-## 🚀 Key Highlights & Sections
+| Page | What it holds |
+| --- | --- |
+| `/` | A six-chapter scroll story (Loose, Sorted, Shipped, Routed, Filed, Signed), then the full sections: Work, Journey, Credentials, Contact |
+| `/work/tracking-approvals` | Case study: correspondence and SLA tracking |
+| `/work/charity-ngo-web` | Case study: humanitarian aid platform with a GIS map |
+| `/work/crm-warehouse-erp` | Case study: Kurdish and English retail ERP |
+| `/work/habakam` | Case study: Android medication reminders in Sorani Kurdish |
+| `/404` | Served for any missing address |
 
-1. **Executive Profile & Hero**:
-   - High-resolution executive portrait with animated glowing status indicator.
-   - Dynamic typewriter headline covering AI Solutions Architect, Full Stack Zero-Code Developer, and Product Lead.
-   - Verified stats banner (4+ Years Exp, 5+ Business Units Digitized, 83% SLA Compliance, 10+ Certifications).
+### The scroll story
 
-2. **Shipped Projects & Deployments**:
-   - **Approval & SLA Tracking Dashboard (HTS-HQ)**: Centralized operational tracking across 5+ business units reaching 83% SLA compliance.
-   - **Habakam ("My Pill") Medication Reminder**: Real-time Android APK & PWA with audio alerts, visual medication identification, and daily adherence history.
-   - **Autonomous AI Job Hunter Engine**: Full-stack real-time scraping, matching, and 1-click single-page PDF CV tailoring engine.
-   - **Bed Art Group CRM & Inventory Engine**: Multi-channel retail and warehouse reconciliation integrated with Odoo ERP, slashing monthly closing cycles by 35%.
-   - **Enterprise Dual-Track RAG Systems**: High-performance AI retrieval-augmented generation and governance architecture.
-   - **Arabic Merchant & Staff Operational Portal**: Zero-code web & native Android APK automating approvals and slashing cycle times by over 50%.
+| Chapter | What the sheets do |
+| --- | --- |
+| 01 Loose | Drift in a slow cloud. A lens of order follows the pointer and snaps nearby sheets into a grid. |
+| 02 Sorted | Land flat on the desk in a grid, grouped by colour. |
+| 03 Shipped | About a hundred sheets tile into three browser windows and a phone, then flip to show the real product screens. Scrolling, the tabs or a click on a device selects a system. |
+| 04 Routed | A route draws across the floor through six stations, from school in 2015 to HTS-HQ now. |
+| 05 Filed | Stand in five card drawers. |
+| 06 Signed | Close into one bundle; a single letter turns to the reader. |
 
-3. **10+ Verified Certifications & Accreditations (Interactive Lightbox)**:
-   - **UNICEF & Five One Labs**: Youth Incubator (380 hours business development, working product prototype)
-   - **LinkedIn Learning**: Building Agentic AI Systems
-   - **LinkedIn Learning**: The Google Antigravity Agentic Workflow (Plan, Execute, Verify)
-   - **LinkedIn Learning**: Applied Machine Learning (Supervised Learning)
-   - **LinkedIn Learning**: Become an AI-Powered People Manager
-   - **PMI (Project Management Institute) & LinkedIn**: How to Boost Your Productivity with AI Tools (1.00 PDU)
-   - **Nevlisan / Pearson & Edexcel**: Uluslararası Türkçe Sertifika Sınavı (B1 Level - 82/100 points)
-   - **Fezalar & Oxford Quality**: 4th Young Communicators English Contest (Silver Medal Winner)
-   - **United Science Colleges**: Certificate of Academic Excellence
-   - **Association Kangourou sans Frontières (AKSF)**: Kangaroo Math Contest
+Scroll position is the only timeline, and selecting a system or a station scrolls to it, so selection and scroll can never disagree.
 
-4. **Trilingual & Regional Expertise**:
-   - Arabic (Professional Working, Saudi Arabia/GCC aligned)
-   - English (Fluent, B.A. Degree in TESL)
-   - Kurdish (Native Hawrami & Sorani)
-   - Turkish (B1 International Certification)
+## How it is built
 
----
+Plain static files: no framework and no build step.
 
-## 🛠️ Local Development & Deployment
-
-### Run Locally:
-Simply open `index.html` in any modern web browser or serve via Python / Node:
-```bash
-python -m http.server 3000
 ```
-Then visit `http://localhost:3000`.
+index.html                  home page: story stage and sections
+work/*.html                 four case studies
+404.html                    not-found page
+assets/css/site.css         design tokens and every component
+assets/js/scene.js          the three.js story (three r128 from cdnjs)
+assets/js/site.js           night desk switch, clock, copy buttons, phone menu, certificate viewer
+assets/images/work/         product screenshots at 960 and 1440 px
+assets/certificates/        certificate scans; web/ holds smaller copies of the photographed ones
+assets/Mohammed_Iqbal_CV.pdf
+vercel.json                 clean URLs and cache headers
+```
 
-### Deploy to Vercel:
+**Design tokens.** Seven colours (`paper`, `sheet`, `ink`, `ink-soft`, `rule`, `carbon`, `stamp`) defined for day and night, Bricolage Grotesque for display, IBM Plex Sans and Mono for text, and IBM Plex Sans Arabic for Kurdish and Arabic. The root font size follows the screen width, so type and spacing scale from phones to large monitors.
+
+**Fallbacks.** With reduced motion turned on, the idle drift and flight arcs stop. Without WebGL or without JavaScript, the six chapters show as ordinary sections. The certificate View buttons are plain links to the scans when scripts are off.
+
+## Editing content
+
+- **Text on the home page and case studies** lives in the HTML files. Facts follow the Master CV and the certificate scans.
+- **Certificates** are the rows in the `#credentials` section of `index.html`. Each row's `data-src`, `data-pdf`, `data-title`, `data-issuer` and `data-date` feed the viewer.
+- **Journey stations** in the 3D route are the `STN` list in `assets/js/scene.js` and the matching `.stop` and `.tag3d` elements in `index.html`. Keep the three in the same order.
+- **Cache busting.** CSS and JS are referenced with `?v=5.0`. Raise the number when you change those files.
+
+## Run it locally
+
+Clean URLs such as `/work/habakam` need a server that supports them:
+
+```bash
+npx serve .
+```
+
+Python's built-in server works too, but then open case studies with their `.html` ending:
+
+```bash
+python3 -m http.server 3000
+```
+
+## Deploy
+
+The site deploys to Vercel as static files. `vercel.json` turns on clean URLs and sets long cache lifetimes for images and certificates.
+
 ```bash
 npx vercel --prod
 ```
