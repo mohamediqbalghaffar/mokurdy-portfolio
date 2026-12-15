@@ -19,14 +19,16 @@ The portfolio of Mohammed Iqbal Ghaffar, deputy administrative manager at HTS-HQ
 
 | Chapter | What the sheets do |
 | --- | --- |
-| 01 Loose | Drift in a slow cloud. A lens of order follows the pointer and snaps nearby sheets into a grid. |
-| 02 Sorted | Land flat on the desk in a grid, grouped by colour. |
-| 03 Shipped | About a hundred sheets tile into three browser windows and a phone, then flip to show the real product screens. Scrolling, the tabs or a click on a device selects a system. |
-| 04 Routed | A route draws across the floor through six stations, from school in 2015 to HTS-HQ now. |
-| 05 Filed | Stand in five card drawers. |
-| 06 Signed | Close into one bundle; a single letter turns to the reader. |
+| 01 Loose | Lie on the desk. Gusts lift sheets one at a time; they glide and swing down like falling leaves, bending in the air, and settle flat. Moving the pointer blows air at them. |
+| 02 Sorted | Fly up and land flat in a grid, grouped by colour, then slide to a stop. |
+| 03 Shipped | About a hundred sheets tile onto three monitors and a phone on stands, then flip to show the real product screens. Scrolling, the tabs or a click on a device selects a system. |
+| 04 Routed | Six cards are pinned along the desk and a thread runs from pin to pin, from school in 2015 to HTS-HQ now. The camera follows the thread; the other sheets wait in stacks, the next one to be filed on top. |
+| 05 Filed | Sheets come off the stack tops in a steady stream, are carried upright over the tall back wall and lowered straight down between the side walls, so five cardboard file boxes fill from back to front. Scrolling riffles through them. |
+| 06 Signed | The front sheet of each box is pulled straight up until it clears the rim, then laid on a bundle that builds from the bottom up. The letter goes on last and slides off the top towards you. |
 
-Scroll position is the only timeline, and selecting a system or a station scrolls to it, so selection and scroll can never disagree.
+Scroll position is the only timeline, and selecting a system or a station scrolls to it, so selection and scroll can never disagree. Every unit of scroll moves the scene by a similar amount, and the picture follows the scroll through a spring with a speed limit, so nothing stalls and nothing races.
+
+The scene fills the screen and each chapter's text sits on a frosted glass card. The scene is aware of the cards: it measures them and frames each chapter's subject in the open space beside the card (below it on portrait screens), and 3D labels never sit under the glass.
 
 ## How it is built
 
@@ -54,7 +56,7 @@ vercel.json                 clean URLs and cache headers
 - **Text on the home page and case studies** lives in the HTML files. Facts follow the Master CV and the certificate scans.
 - **Certificates** are the rows in the `#credentials` section of `index.html`. Each row's `data-src`, `data-pdf`, `data-title`, `data-issuer` and `data-date` feed the viewer.
 - **Journey stations** in the 3D route are the `STN` list in `assets/js/scene.js` and the matching `.stop` and `.tag3d` elements in `index.html`. Keep the three in the same order.
-- **Cache busting.** CSS and JS are referenced with `?v=5.0`. Raise the number when you change those files.
+- **Cache busting.** CSS and JS are referenced with `?v=6.0`. Raise the number when you change those files.
 
 ## Run it locally
 
